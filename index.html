@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaf Detection - Teachable Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍃 Leaf Detection System</h1>
+            <p>Real-time leaf classification using AI</p>
+        </header>
+
+        <main>
+            <section class="demo-section">
+                <div class="controls">
+                    <button id="start-btn" class="btn btn-primary" onclick="init()">Start Camera</button>
+                    <button id="stop-btn" class="btn btn-secondary" onclick="stopWebcam()" disabled>Stop Camera</button>
+                    <label class="btn btn-secondary file-label">
+                        Upload Image
+                        <input type="file" id="image-upload" accept="image/*">
+                    </label>
+                </div>
+
+                <div class="content-wrapper">
+                    <div class="visual-panel">
+                        <div class="webcam-container">
+                            <div id="webcam-container" class="webcam-box">
+                                <p class="placeholder">Camera will appear here after starting</p>
+                            </div>
+                        </div>
+
+                        <div class="image-preview-box">
+                            <h3>Upload Preview</h3>
+                            <div class="image-preview-frame">
+                                <img id="uploaded-image" class="preview-image" alt="Uploaded leaf preview">
+                                <p id="preview-placeholder" class="placeholder">Upload a leaf image to classify</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="predictions-container">
+                        <h2>Predictions</h2>
+                        <div id="prediction-summary" class="prediction-summary">
+                            <p class="placeholder">Start the camera or upload an image to see results.</p>
+                        </div>
+                        <div id="label-container" class="label-container">
+                            <p class="placeholder">Results will appear here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status">
+                    <p>Status: <span id="status-text">Ready</span></p>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h2>How it Works</h2>
+                <ul>
+                    <li>Click "Start Camera" to initialize the webcam</li>
+                    <li>Point the camera at a leaf</li>
+                    <li>The AI model will identify and classify the leaf in real-time</li>
+                    <li>Confidence scores are displayed below the camera</li>
+                </ul>
+            </section>
+
+            <section class="info-section">
+                <h2>Model Information</h2>
+                <p>This model was trained using Google's Teachable Machine and can classify different types of leaves based on visual features.</p>
+                <p><strong>Model Location:</strong> ./my_model/</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by Google Teachable Machine</p>
+        </footer>
+    </div>
+
+    <!-- Teachable Machine Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
